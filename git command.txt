@@ -1,0 +1,255 @@
+dir
+cls
+cd desktop
+Upper Arrow / dowen Arroe (-> <-
+mkdir shamsuddin
+mkdir shamsuddin1 sham1 sham2 sham3
+rmdir shamsuddin
+Ctrl + -> / <-
+mkdir sham1
+cd sham1
+C:\Users\mdShamsuddin\Desktop\sham1> dir
+C:\Users\mdShamsuddin\Desktop\sham1>echo >index.html (file create)
+C:\Users\mdShamsuddin\Desktop\sham1>type nul > index2.html (file create)
+C:\Users\mdShamsuddin\Desktop\sham1>del index.html
+
+C:\Users\mdShamsuddin\Desktop\sham1>echo > mytest1.txt
+C:\Users\mdShamsuddin\Desktop\sham1>echo > mytest2.txt
+C:\Users\mdShamsuddin\Desktop\sham1>dir
+C:\Users\mdShamsuddin\Desktop\sham1>mytest1.txt
+-------------+-------------------------------------
+C:\Users\mdShamsuddin\Desktop\sham1>echo hello We are learning commands line of windows >mytest1.txt
+C:\Users\mdShamsuddin\Desktop\sham1>echo > index.html
+C:\Users\mdShamsuddin\Desktop\sham1>start code index.html
+C:\Users\mdShamsuddin\Desktop\sham1>type mytest1.txt
+hello We are learning commands line of windows
+
+C:\Users\mdShamsuddin\Desktop\sham1>echo i love test >mytest1.txt
+C:\Users\mdShamsuddin\Desktop\sham1>echo hello bangladesh >>mytest1.txt
+C:\Users\mdShamsuddin\Desktop\sham1>rmdir sham1
+The system cannot find the file specified.
+C:\Users\mdShamsuddin\Desktop>rmdir sham1
+The directory is not empty.
+C:\Users\mdShamsuddin\Desktop>rmdir /s sham1
+sham1, Are you sure (Y/N)? y
+-------------------------------------
+C:\Users\mdShamsuddin>git config --list
+C:\Users\mdShamsuddin>git config user.name
+C:\Users\mdShamsuddin>git config user.email
+C:\Users\mdShamsuddin>git config --global user.name "Md.Shamsuddin"
+C:\Users\mdShamsuddin>git config --global user.email "shamsuddin01728@gmail.com"
+C:\Users\mdShamsuddin>git config --list
+C:\Users\mdShamsuddin>dir
+C:\Users\mdShamsuddin>open git config
+C:\Users\mdShamsuddin>ls -a
+C:\Users\mdShamsuddin>cd ..
+C:\Users\mdShamsuddin>dir /a  (ls -a)
+C:\Users\mdShamsuddin>mkdir %USERPROFILE%\.ssh
+C:\Users\mdShamsuddin>cd .ssh
+C:\Users\mdShamsuddin\.ssh>
+C:\Users\mdShamsuddin\.ssh>dir
+C:\Users\mdShamsuddin\.ssh>ssh-keygen -o -t rsa -C shamsuddin01728@gmail.com
+Generating public/private rsa key pair.
+Enter file in which to save the key (C:\Users\mdShamsuddin/.ssh/id_rsa):
+Enter passphrase (empty for no passphrase):
+Enter same passphrase again:
+Your identification has been saved in C:\Users\mdShamsuddin/.ssh/id_rsa
+Your public key has been saved in C:\Users\mdShamsuddin/.ssh/id_rsa.pub
+The key fingerprint is:
+SHA256:G5Ex0llnu324ulkiHtatd20Jr6WR0N9UWUKARlZ6Y0s shamsuddin01728@gmail.com
+The key's randomart image is:
++---[RSA 3072]----+
+|      ..o++o=oo .|
+|       .o=o+ . .o|
+|        o.. E  ..|
+|         . +.= ..|
+|        S  .o.o o|
+|         o ..oo+.|
+|        . + oo*o+|
+|         o o *=o+|
+|          . ==.o |
++----[SHA256]-----+
+
+C:\Users\mdShamsuddin\.ssh>dir /a
+id_rsa
+id_rsa.pub
+C:\Users\mdShamsuddin\.ssh>code id_rsa.pub
+C:\Users\mdShamsuddin>cd Documents
+C:\Users\mdShamsuddin\Documents>git clone git@github.com:shamsuddin1/inventory_project.git
+
+-----------------------------------------------
+mkdir notes
+cd notes
+
+dir /a (ls -a)
+git init -> creating / initiakizing git repository
+touch day1.txt
+open day1.txt
+
+dir /a
+git status (displays the state of the working directory and staging area)
+C:\Users\mdShamsuddin\Desktop\notes>dir /a:h
+
+---------------------------------------------------
+git add filename
+git add -A (A is shorthand for -all) stage all changed file in directory and subdirectories
+git add . -> stage all changed file in directory but not subdirectories.
+
+git add *.ja (directory wildcard)
+git add **/*.js (directory & subdirectory wildcard)
+
+Checking the difference : git diff
+
+C:\Users\mdShamsuddin\Desktop\notes>git restore start.txt
+C:\Users\mdShamsuddin\Desktop\notes>git restore start.txt
+C:\Users\mdShamsuddin\Desktop\notes>git rm --cached day1.txt
+rm 'day1.txt'
+
+C:\Users\mdShamsuddin\Desktop\notes>git status
+
+--------------------------------------------------------------------------------------------
+For moving staging to local repo we can use following command 
+git commit -m "Message Here"
+Message should be clear and understandable.
+
+staging and commiting directory: git commit -am 'message here'
+git log : to see the commit history.
+
+
+1. Understanding Git Commit
+The git commit command is used to save changes from the staging area to the local repository.
+Standard Commit Command: git commit -m "your message here"
+
+Combining Add and Commit:
+To stage and commit changes in a single step (for tracked files), you can chain commands together:
+git add . && git commit -m "your message here"
+
+Viewing Commit History: git log
+
+This command displays the history of commits, including the commit ID (SHA hash), author, date, and commit message. To exit the log view, press q.
+
+-----------------------------------------------------------------------------------------------
+=> if all you want to do is undo the act of committing , leaving everything else intact , use: 
+    git reset --soft HEAD^
+
+=> if all you want to do is undo the act of committing , and also removing from the stagging area: 
+   git reset HEAD^
+
+=> And if you actually want to completely undo it, throwing away all uncommitted changes, resetting everything to the previous commit (as the original question asked):
+   git reset --hard HEAD^
+   C:\Users\mdShamsuddin\Desktop\notes>git reset --hard HEAD~1
+
+2. Undoing Commits (Uncommitting)
+The instructor explains three primary methods for undoing a commit using git reset, depending on how you want to handle the changes:
+
+Soft Reset (--soft): git reset --soft HEAD^ 
+This undoes the most recent commit but keeps the changes in the staging area (ready to be committed again).
+Mixed Reset (Default): git reset HEAD^
+This undoes the commit and removes the changes from the staging area, placing them back into your working directory (as unstaged/untracked changes).
+
+Hard Reset (--hard): git reset --hard HEAD^
+This completely undoes the commit and permanently discards all changes in both the staging area and the working directory. This should be used with caution as lost changes cannot easily be recovered.
+
+Undoing Multiple Commits:
+To undo multiple commits at once, you can specify the number of commits (e.g., to undo the last two commits):
+git reset --soft HEAD~2
+------------------------------------------------------------------------------------------------- 
+
+1. commit Message Clear and concise (max 50 characteres)
+2.commit often, but not too often
+3.imperative mode
+4.add description for the commit
+5.test before commiting.
+
+------------------------------------------------------------------------------------------------
+ git log --oneline
+git show commit_id / git show / git show HEAD / git show HEAD~Number -> 1 /2/3
+
+git revert / git checkout / git reset/git clean / git rm
+-> git checkout
+-> git checkout master
+-> git show id
+
+-------------------------------------- git head and undo (practical) ----------------------------
+C:\Users\mdShamsuddin\Desktop\note2>git checkout info2.txt
+---------------------------gitignore  ----------------------------------------------------------
+
+-----------Git Aliases | git command shortcut -------------------------------------------------
+C:\Users\mdShamsuddin\Desktop\note2>git config --list
+git config --global --unset alias.st
+git config --global --list
+------------------------------------GitHub repository and commit -----------------------------
+=> Markdown  = markdown and readme.md
+=> How to create a comment  <!-- markdown -->
+=> Normal text and new line  = this is line <br/>    Test
+=> horizontal rule   =  <hr> / ----
+=> heading levels    = <h1>  / # / ## / ###/ #### /#####
+=> paragraph         = this is shamsuddin . i am a software engineer. / <p> this is shamsuddin . i am a software engineer.</p>
+=> italic text       = <i>This is a italic text</i> /  _This is a italic text_
+=> bold/strong text  = __This is a italic text__
+=> strikethrough/delete text = ~~this is~~
+=> Inline code block      = 'inline is code '
+=> multiple line code block = `<h1>Bangladesh</h1>` / 
+                               ```html
+                                  <html>
+ 				  <head></head>
+				  <BODY></BODY>
+         			  </html> 
+                               ```
+				 ```CSS
+                                  head{
+					background-color:green;
+				      }
+                               ``` 
+				 ```javascript
+                                    console.log('hello')
+
+                               ``` 
+=> list - ordered, unordered, task  =  ordered  list => 1. item / 2.item 1.1 items / || 
+				       unordered list => -item1 -item 1.1 , -item2 , -item3
+				       task  => -[x] Task1,-[x] Task2
+
+=> link - automatic, disable automatic link =  automatic link => http://www.google.com
+					       disable link => `http://www.google.com`
+=> Markdown link syntax :  [studywithMe](http://www.google.com) / [Websitelink]
+                           /* all link is vhere */
+			   [Websitelink]: http://www.google.com
+=> image:               ![alt text] (./images/me.jpg)	/ <img src="./images/me.jpg" width="400" title="title here">	
+=> emoji : copy to past 
+=> table : | Name | Email | 
+	   |-------|-------|
+           |sham   | sham@gmail.com| 
+
+=> pushing the code in github			
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
